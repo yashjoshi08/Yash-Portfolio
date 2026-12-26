@@ -244,3 +244,47 @@ footer{line-height:1.7}
   html{scroll-behavior:auto}
   .skip-link{transition:none}
 }
+
+
+/* Motion polish: restrained ambient lighting, clearer active navigation and project depth */
+:root{--pointer-x:50vw;--pointer-y:35vh}
+body::before{
+  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(520px circle at var(--pointer-x) var(--pointer-y),#e5091410,transparent 72%);
+  opacity:0;transition:opacity .35s ease
+}
+body.pointer-glow::before{opacity:1}
+.nav nav a{position:relative;transition:color .2s ease}
+.nav nav a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;
+  background:var(--red);transition:right .22s ease
+}
+.nav nav a:hover::after,.nav nav a[aria-current="location"]::after{right:0}
+.nav nav a[aria-current="location"]{color:#fff}
+.pcard{position:relative;isolation:isolate;transform:translateY(0);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.pcard::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(135deg,#e5091490,transparent 35%,#22d3ee55 70%,transparent);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .28s ease
+}
+.pcard:hover{transform:translateY(-5px);border-color:#e5091470}
+.pcard:hover::after{opacity:1}
+.featured-project{background-size:180% 180%;animation:featuredGlow 12s ease-in-out infinite alternate}
+@keyframes featuredGlow{from{background-position:0% 50%}to{background-position:100% 50%}}
+.project-label{gap:8px}
+.project-label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 12px #e50914;flex:none}
+.btn{position:relative;overflow:hidden}
+.btn::after{
+  content:"";position:absolute;top:-120%;left:-40%;width:30%;height:340%;
+  background:#ffffff55;transform:rotate(25deg) translateX(-220%);
+  transition:transform .55s ease;pointer-events:none
+}
+.btn:hover::after{transform:rotate(25deg) translateX(650%)}
+@media(hover:hover) and (pointer:fine){body.pointer-glow::before{opacity:1}}
+@media(hover:none),(pointer:coarse){body::before{display:none}}
+@media(prefers-reduced-motion:reduce){
+  body::before,.nav nav a,.nav nav a::after,.pcard,.pcard::after,.btn::after{transition:none!important}
+  .featured-project{animation:none!important}
+  .pcard:hover{transform:none}
+}
