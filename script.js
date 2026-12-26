@@ -102,3 +102,27 @@ if('IntersectionObserver' in window&&sectionLinks.length&&observedSections.lengt
   },{rootMargin:'-22% 0px -62% 0px',threshold:0});
   observedSections.forEach(section=>activeSections.observe(section));
 }
+
+
+// Accessible mobile navigation
+const navToggle=$('.nav-toggle');
+const primaryNavigation=$('#primary-navigation');
+if(navToggle&&primaryNavigation){
+  const closeNavigation=()=>{
+    nav.classList.remove('menu-open');
+    navToggle.setAttribute('aria-expanded','false');
+    navToggle.setAttribute('aria-label','Open navigation menu');
+  };
+  navToggle.addEventListener('click',()=>{
+    const isOpen=navToggle.getAttribute('aria-expanded')==='true';
+    nav.classList.toggle('menu-open',!isOpen);
+    navToggle.setAttribute('aria-expanded',String(!isOpen));
+    navToggle.setAttribute('aria-label',isOpen?'Open navigation menu':'Close navigation menu');
+  });
+  primaryNavigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeNavigation));
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeNavigation()});
+  document.addEventListener('click',event=>{
+    if(!nav.contains(event.target))closeNavigation();
+  });
+  addEventListener('resize',()=>{if(innerWidth>800)closeNavigation()});
+}
