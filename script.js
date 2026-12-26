@@ -64,3 +64,41 @@ $$('.slider:not(.tiles)').forEach(s=>{
   const chk=()=>w.classList.toggle('over',s.scrollWidth>s.clientWidth+4);
   chk();addEventListener('resize',chk);
 });
+
+
+// Subtle pointer ambience and scroll-aware navigation. Both degrade safely.
+const finePointer=window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(finePointer&&!reducedMotion){
+  let pointerFrame=0;
+  addEventListener('pointermove',e=>{
+    if(pointerFrame)return;
+    pointerFrame=requestAnimationFrame(()=>{
+      document.documentElement.style.setProperty('--pointer-x',e.clientX+'px');
+      document.documentElement.style.setProperty('--pointer-y',e.clientY+'px');
+      document.body.classList.add('pointer-glow');
+      pointerFrame=0;
+    });
+  },{passive:true});
+  addEventListener('pointerleave',()=>document.body.classList.remove('pointer-glow'));
+}
+
+const sectionLinks=[...document.querySelectorAll('.nav nav a[href^="#"]')];
+const observedSections=sectionLinks
+  .map(link=>document.querySelector(link.getAttribute('href')))
+  .filter(Boolean);
+if('IntersectionObserver' in window&&sectionLinks.length&&observedSections.length){
+  const activeSections=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting)return;
+      sectionLinks.forEach(link=>{
+        if(link.getAttribute('href')==='#'+entry.target.id){
+          link.setAttribute('aria-current','location');
+        }else{
+          link.removeAttribute('aria-current');
+        }
+      });
+    });
+  },{rootMargin:'-22% 0px -62% 0px',threshold:0});
+  observedSections.forEach(section=>activeSections.observe(section));
+}
