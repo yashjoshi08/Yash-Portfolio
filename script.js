@@ -126,3 +126,50 @@ if(navToggle&&primaryNavigation){
   });
   addEventListener('resize',()=>{if(innerWidth>800)closeNavigation()});
 }
+
+
+/* Lightweight pointer-driven depth for project cards and hero imagery */
+(function cinematicDepth(){
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine=window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if(reduce||!fine)return;
+  const cards=[...document.querySelectorAll('.pcard')];
+  cards.forEach(card=>{
+    let frame=0;
+    card.addEventListener('pointermove',event=>{
+      if(frame)return;
+      frame=requestAnimationFrame(()=>{
+        const rect=card.getBoundingClientRect();
+        const x=(event.clientX-rect.left)/rect.width;
+        const y=(event.clientY-rect.top)/rect.height;
+        card.style.setProperty('--card-x',(x*100).toFixed(1)+'%');
+        card.style.setProperty('--card-y',(y*100).toFixed(1)+'%');
+        card.style.transform='perspective(1000px) rotateX('+((.5-y)*3.2).toFixed(2)+'deg) rotateY('+((x-.5)*3.8).toFixed(2)+'deg) translateY(-3px)';
+        frame=0;
+      });
+    },{passive:true});
+    card.addEventListener('pointerleave',()=>{
+      card.style.transform='';
+      card.style.removeProperty('--card-x');
+      card.style.removeProperty('--card-y');
+    });
+  });
+  const heroImage=document.querySelector('.hero>img');
+  if(heroImage){
+    let frame=0;
+    addEventListener('pointermove',event=>{
+      if(innerWidth<=800||frame)return;
+      frame=requestAnimationFrame(()=>{
+        const x=(event.clientX/innerWidth-.5)*2;
+        const y=(event.clientY/innerHeight-.5)*2;
+        heroImage.style.setProperty('--hero-shift-x',(x*5).toFixed(1)+'px');
+        heroImage.style.setProperty('--hero-shift-y',(y*4).toFixed(1)+'px');
+        frame=0;
+      });
+    },{passive:true});
+    addEventListener('pointerleave',()=>{
+      heroImage.style.removeProperty('--hero-shift-x');
+      heroImage.style.removeProperty('--hero-shift-y');
+    });
+  }
+})();
