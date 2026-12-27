@@ -254,3 +254,51 @@ if(navToggle&&primaryNavigation){
   });
  }
 })();
+
+
+/* Cinematic Magnetic Cursor: soft ring, trailing core and contextual hover labels */
+(function cinematicMagneticCursor(){
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!fine||reduce)return;
+  const cursor=document.createElement('div');
+  cursor.className='cinematic-cursor';
+  cursor.setAttribute('aria-hidden','true');
+  cursor.innerHTML='<span class="cinematic-cursor__core"></span><span class="cinematic-cursor__ring"></span><span class="cinematic-cursor__label"></span>';
+  const spotlight=document.createElement('div');
+  spotlight.className='cursor-spotlight';
+  spotlight.setAttribute('aria-hidden','true');
+  document.body.append(spotlight,cursor);
+  const core=cursor.querySelector('.cinematic-cursor__core');
+  const ring=cursor.querySelector('.cinematic-cursor__ring');
+  const label=cursor.querySelector('.cinematic-cursor__label');
+  let x=-100,y=-100,rx=-100,ry=-100,raf=0,visible=false;
+  const move=e=>{
+    x=e.clientX;y=e.clientY;
+    document.documentElement.style.setProperty('--cursor-x',x+'px');
+    document.documentElement.style.setProperty('--cursor-y',y+'px');
+    if(!visible){visible=true;document.body.classList.add('cursor-active')}
+    if(!raf)raf=requestAnimationFrame(tick);
+  };
+  const tick=()=>{
+    rx+=(x-rx)*.19;ry+=(y-ry)*.19;
+    core.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)';
+    ring.style.transform='translate('+rx+'px,'+ry+'px) translate(-50%,-50%)';
+    label.style.transform='translate('+rx+'px,'+ry+'px) translate(-50%,-50%)';
+    if(Math.abs(x-rx)+Math.abs(y-ry)>.2)raf=requestAnimationFrame(tick);else raf=0;
+  };
+  addEventListener('pointermove',move,{passive:true});
+  addEventListener('pointerdown',()=>document.body.classList.add('cursor-press'),{passive:true});
+  addEventListener('pointerup',()=>document.body.classList.remove('cursor-press'),{passive:true});
+  addEventListener('blur',()=>{visible=false;document.body.classList.remove('cursor-active','cursor-hover','cursor-press')});
+  addEventListener('pointerout',e=>{if(!e.relatedTarget){visible=false;document.body.classList.remove('cursor-active','cursor-hover')}});
+  const interactive='a,button,[role="button"],summary,.pcard,.logo-tile';
+  document.querySelectorAll(interactive).forEach(el=>{
+    el.addEventListener('pointerenter',()=>{
+      document.body.classList.add('cursor-hover');
+      const text=el.matches('.pcard')?'EXPLORE':(el.matches('.logo-tile')?'TECH':(el.getAttribute('aria-label')||el.textContent||'OPEN').trim().split(/\\s+/).slice(0,2).join(' ').toUpperCase());
+      label.textContent=text.slice(0,16);
+    });
+    el.addEventListener('pointerleave',()=>document.body.classList.remove('cursor-hover'));
+  });
+})();
