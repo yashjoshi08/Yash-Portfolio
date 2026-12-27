@@ -489,7 +489,7 @@ main{z-index:2}
   transform-style:preserve-3d;will-change:transform;
 }
 .pcard::before{
-  content:"";position:absolute;inset:0;z-index:-1;opacity:.0;pointer-events:none;
+  content:"";position:absolute;inset:0;z-index:0;opacity:.0;pointer-events:none;
   background:radial-gradient(420px circle at var(--card-x,50%) var(--card-y,50%),rgba(117,216,232,.16),transparent 58%);
   transition:opacity .3s ease;
 }
@@ -591,4 +591,11 @@ footer{position:relative;z-index:2;border-top:1px solid var(--line);color:#8296a
   body::after{display:none}
   .hero>img,.featured-project,.splash span{animation:none!important}
   .pcard,.pcard:hover,.pimg img,.btn,.hero-text>*{transition:none!important;transform:none!important}
+}
+
+/* Keep card lighting above the surface and hero parallax tied to pointer variables */
+.pimg,.pbody{position:relative;z-index:1}
+@keyframes kenburns{
+  from{transform:translate3d(var(--hero-shift-x,0px),var(--hero-shift-y,0px),0) scale(1)}
+  to{transform:translate3d(var(--hero-shift-x,0px),var(--hero-shift-y,0px),0) scale(1.06)}
 }
