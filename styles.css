@@ -742,3 +742,22 @@ body::after{opacity:.07;background-size:90px 90px}
  .page-wipe{display:none}
  .reveal,.reveal.in,.pcard.reveal.in{opacity:1;transform:none;filter:none;transition:none}
 }
+
+
+/* Cinematic magnetic cursor — fine pointers only */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  body,body a,body button{cursor:none}
+  .cinematic-cursor{position:fixed;z-index:9999;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .25s ease}
+  body.cursor-active .cinematic-cursor{opacity:1}
+  .cinematic-cursor__core{position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;background:#b8f5ff;box-shadow:0 0 13px 4px rgba(112,225,242,.65);transform:translate(-50%,-50%)}
+  .cinematic-cursor__ring{position:absolute;left:0;top:0;width:34px;height:34px;border:1px solid rgba(139,232,245,.72);border-radius:50%;transform:translate(-50%,-50%);transition:width .28s cubic-bezier(.2,.8,.2,1),height .28s cubic-bezier(.2,.8,.2,1),border-color .28s,background .28s}
+  .cinematic-cursor__label{position:absolute;left:0;top:0;min-width:58px;text-align:center;white-space:nowrap;font:8px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.16em;color:#e8fbff;opacity:0;transform:translate(-50%,-50%) scale(.8);transition:opacity .2s,transform .2s}
+  body.cursor-hover .cinematic-cursor__ring{width:62px;height:62px;border-color:rgba(210,190,151,.9);background:rgba(95,196,215,.08)}
+  body.cursor-hover .cinematic-cursor__label{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  body.cursor-press .cinematic-cursor__ring{width:25px;height:25px}
+  .cursor-spotlight{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--cursor-x,50%) var(--cursor-y,50%),rgba(82,190,212,.075),transparent 72%)}
+  body.cursor-active .cursor-spotlight{opacity:1}
+}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
+  .cinematic-cursor,.cursor-spotlight{display:none!important}
+}
