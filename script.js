@@ -254,26 +254,3 @@ if(navToggle&&primaryNavigation){
   });
  }
 })();
-
-
-/* Interactive skills constellation: keyboard and pointer accessible domain selector */
-(function(){
- const data={
-  cloud:{number:'DOMAIN / 01',title:'Cloud Infrastructure',description:'Designing and operating AWS infrastructure with a focus on secure access, availability and cost-aware architecture.',tags:['EC2','VPC','IAM','S3','RDS','DynamoDB','Lambda','EKS','CloudFormation','CloudWatch','Route 53','ALB','Auto Scaling','Cost Optimisation']},
-  delivery:{number:'DOMAIN / 02',title:'CI/CD & Infrastructure as Code',description:'Automating delivery workflows and repeatable infrastructure provisioning across development, staging and production environments.',tags:['Jenkins','GitHub Actions','Terraform','Ansible','Release Engineering','Configuration Management','Remote State']},
-  containers:{number:'DOMAIN / 03',title:'Containers & GitOps',description:'Building container workflows and Kubernetes delivery practices with declarative deployments and controlled rollout strategies.',tags:['Docker','Kubernetes','EKS','Helm','ArgoCD','ECR','Zero-Downtime Rolling Updates']},
-  observability:{number:'DOMAIN / 04',title:'Observability & SRE',description:'Improving service visibility and incident response through metrics, dashboards, alerting and operational analysis.',tags:['Prometheus','Grafana','CloudWatch','SLA/SLO Monitoring','On-Call Support','Root Cause Analysis','Incident Response']},
-  security:{number:'DOMAIN / 05',title:'DevSecOps',description:'Embedding security checks into delivery pipelines and applying least-privilege access and secrets-management practices.',tags:['SonarQube','Trivy','OWASP Dependency-Check','Least-Privilege IAM','Secrets Management']},
-  ai:{number:'DOMAIN / 06',title:'AI-Assisted Engineering',description:'Using AI development assistants to accelerate implementation, troubleshoot code and support day-to-day engineering workflows.',tags:['Claude Code','Cursor','GitHub Copilot','ChatGPT']},
-  tools:{number:'DOMAIN / 07',title:'Scripting & Engineering Tools',description:'Working across Linux environments, scripting, source control and relational database administration.',tags:['Python','Bash','Linux','Git','MySQL']}
- };
- const nodes=[...document.querySelectorAll('.skill-node')],title=document.getElementById('skill-title'),description=document.getElementById('skill-description'),number=document.getElementById('skill-number'),tags=document.getElementById('skill-tags');
- if(!nodes.length||!title||!description||!number||!tags)return;
- function select(node){
-  const item=data[node.dataset.skill];if(!item)return;
-  nodes.forEach(n=>{const active=n===node;n.classList.toggle('is-active',active);n.setAttribute('aria-pressed',String(active))});
-  number.textContent=item.number;title.textContent=item.title;description.textContent=item.description;
-  tags.replaceChildren(...item.tags.map(tag=>{const span=document.createElement('span');span.textContent=tag;return span}));
- }
- nodes.forEach((node,index)=>{node.addEventListener('click',()=>select(node));node.addEventListener('keydown',event=>{if(!['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(event.key))return;event.preventDefault();const delta=['ArrowRight','ArrowDown'].includes(event.key)?1:-1;nodes[(index+delta+nodes.length)%nodes.length].focus()})});
-})();
