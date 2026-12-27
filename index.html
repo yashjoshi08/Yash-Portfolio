@@ -22,6 +22,9 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<canvas id="ambient-scene" aria-hidden="true"></canvas>
+<div class="page-wipe" aria-hidden="true"></div>
+<div class="scene-label" aria-hidden="true"><span>YJ / CLOUD SYSTEMS</span><span>EST. 2023</span></div>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div class="splash" id="splash" aria-hidden="true"><span>YASH JOSHI</span></div>
 <div class="progress" id="progress"></div>
@@ -33,6 +36,8 @@
 </header>
 
 <section class="hero" id="top">
+  <div class="hero-orbit" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+  <div class="hero-terminal" aria-label="Terminal-style engineering summary"><div class="terminal-bar"><span></span><span></span><span></span><b>yash@cloud-platform:~</b></div><div class="terminal-code"><p><i>$</i> whoami</p><strong>Yash Joshi</strong><p><i>$</i> focus --current</p><span>AWS · KUBERNETES · DEVSECOPS</span><p><i>$</i> uptime --impact</p><span class="terminal-ok">99.5%+ systems availability <b>●</b></span></div></div>
   <img src="assets/hero.jpg" alt="Portrait of Yash Joshi" width="1200" height="900" fetchpriority="high">
   <div class="hero-text">
     <p class="tag"><i class="dot"></i> OPEN TO WORK &middot; DEVOPS &middot; CLOUD &middot; SRE &middot; PLATFORM</p>
@@ -53,7 +58,7 @@
 </section>
 
 <main id="main-content">
-<section class="row" id="impact">
+<section class="row cinematic-section" id="impact"><p class="section-kicker">01 / MEASURABLE OUTCOMES</p>
   <h2>Engineering Impact</h2>
   <div class="slider top">
     <div class="num"><b>1</b><div><strong data-count="40" data-dec="0" data-suf="%">40%</strong>faster release cycles</div></div>
@@ -65,7 +70,7 @@
   </div>
 </section>
 
-<section class="row" id="experience">
+<section class="row cinematic-section" id="experience"><p class="section-kicker">02 / THE JOURNEY</p>
   <h2>Experience</h2>
   <div class="tl">
     <article class="tl-item">
@@ -101,7 +106,7 @@
   </div>
 </section>
 
-<section class="row" id="projects">
+<section class="row cinematic-section" id="projects"><p class="section-kicker">03 / SYSTEMS IN MOTION</p>
   <h2>Selected Engineering Work</h2>
   <p class="note">Diagrams are illustrative architecture overviews, not screenshots of deployed systems.</p>
   <div class="pgrid">
@@ -142,7 +147,7 @@
   </div>
 </section>
 
-<section class="row" id="skills">
+<section class="row cinematic-section" id="skills"><p class="section-kicker">04 / ENGINEERING STACK</p>
   <h2>Technical Toolkit</h2>
 <div class="sg"><h3>Cloud</h3><div class="slider tiles"><div class="logo-tile"><div class="lt"><img src="assets/logos/aws.svg" alt="" loading="lazy"></div><span>AWS</span></div><div class="chips"><em>EC2</em><em>VPC</em><em>IAM</em><em>S3</em><em>RDS</em><em>DynamoDB</em><em>Lambda</em><em>EKS</em><em>CloudFormation</em><em>CloudWatch</em><em>Route 53</em><em>ALB</em><em>Auto Scaling</em><em>Cost Optimisation</em></div></div></div>
 <div class="sg"><h3>CI/CD &amp; Infrastructure as Code</h3><div class="slider tiles"><div class="logo-tile"><div class="lt"><img src="assets/logos/jenkins.svg" alt="" loading="lazy"></div><span>Jenkins</span></div><div class="logo-tile"><div class="lt"><img src="assets/logos/githubactions.svg" alt="" loading="lazy"></div><span>GitHub Actions</span></div><div class="logo-tile"><div class="lt"><img src="assets/logos/terraform.svg" alt="" loading="lazy"></div><span>Terraform</span></div><div class="logo-tile"><div class="lt"><img src="assets/logos/ansible.svg" alt="" loading="lazy"></div><span>Ansible</span></div><div class="chips"><em>Release Engineering</em><em>Configuration Management</em></div></div></div>
@@ -172,7 +177,7 @@
   </div>
 </section>
 
-<section class="contact" id="contact">
+<section class="contact cinematic-section" id="contact"><p class="section-kicker">05 / LET’S BUILD</p>
   <h2>Ready to Build Something Reliable?</h2>
   <p>Open to DevOps, Cloud, SRE and Platform Engineer roles in Pune, Bangalore, Hyderabad, or remote/hybrid across India. Immediate joiner.</p>
   <div class="btns center">
